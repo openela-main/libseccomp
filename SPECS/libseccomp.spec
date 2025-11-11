@@ -1,10 +1,15 @@
 Name:           libseccomp
-Version:        2.5.3
-Release:        10%{?dist}
+Version:        2.5.6
+Release:        1%{?dist}
 Summary:        Enhanced seccomp library
 License:        LGPL-2.1-only
 URL:            https://github.com/seccomp/libseccomp
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+
+# Backports from upstream
+
+# From https://github.com/seccomp/libseccomp/pull/459
+Patch0101:      fix-murmur-hash-strict-aliasing-violation.patch
 
 BuildRequires:  gcc
 BuildRequires:  gperf
@@ -83,6 +88,10 @@ rm -f %{buildroot}/%{_libdir}/libseccomp.la
 %{_libdir}/libseccomp.a
 
 %changelog
+* Tue Feb 18 2025 Romain Geissler <romain.geissler@amadeus.com> - 2.5.6-1
+- Upgrade to version 2.5.6.
+  Resolves: RHEL-80090
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.5.3-10
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
