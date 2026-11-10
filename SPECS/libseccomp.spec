@@ -1,6 +1,6 @@
 Name:           libseccomp
-Version:        2.5.2
-Release:        2%{?dist}
+Version:        2.5.6
+Release:        1%{?dist}
 Summary:        Enhanced seccomp library
 License:        LGPLv2
 URL:            https://github.com/seccomp/libseccomp
@@ -8,8 +8,8 @@ Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
 # Backports from upstream
 
-## From: https://github.com/seccomp/libseccomp/commit/5532444587fa5f33a43179ca5cc710f1bb05f51f
-Patch0101:      0101-fix-11-basic-basic_errors-on-old-kernels.patch
+# From https://github.com/seccomp/libseccomp/pull/459
+Patch0101:      fix-murmur-hash-strict-aliasing-violation.patch
 
 BuildRequires:  gcc
 BuildRequires:  gperf
@@ -67,11 +67,6 @@ mkdir -p %{buildroot}/%{_mandir}
 rm -f %{buildroot}/%{_libdir}/libseccomp.la
 
 %check
-# Tests 36 and 37 fail on the build systems for the arches below and I'm not
-# able to reproduce the failure so just skip the tests for now
-%ifarch i686 ppc64le s390x
-rm -f tests/36-sim-ipc_syscalls.tests tests/37-sim-ipc_syscalls_be.tests
-%endif
 %make_build check
 
 
@@ -93,6 +88,10 @@ rm -f tests/36-sim-ipc_syscalls.tests tests/37-sim-ipc_syscalls_be.tests
 %{_libdir}/libseccomp.a
 
 %changelog
+* Tue Feb 18 2025 Romain Geissler <romain.geissler@amadeus.com> - 2.5.6-1
+- Upgrade to version 2.5.6.
+  Resolves: RHEL-178770
+
 * Fri Nov 05 2021 Zoltan Fridrich <zfridric@redhat.com> - 2.5.2-2
 - fix devel-usability test
 - rebase to 2.5.2
